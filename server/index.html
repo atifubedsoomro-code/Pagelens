@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PageLens API · Status &amp; Docs</title>
+<style>
+:root{--bg:#faf6f0;--card:#fff;--ink:#241216;--mute:#6f5f63;--line:#e8dfd6;--b1:#4a0c1c;--b2:#7a1630;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,var(--b1),var(--b2));color:#fbf7f0;padding:34px 20px 40px}
+.wrap{max-width:920px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:54px;height:54px;border-radius:14px;box-shadow:0 0 0 2px rgba(251,247,240,.5)}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+.sub{opacity:.85;margin-top:2px}
+main{max-width:920px;margin:-22px auto 50px;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(74,12,28,.06);animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{margin:0 0 12px;font-size:17px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:6px 14px;border-radius:99px;background:#eee;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#aaa}
+.pill.ok{background:#dcfce7;color:#166534}.pill.ok .dot{background:var(--ok);animation:pulse 1.8s infinite}
+.pill.bad{background:#fee2e2;color:#991b1b}.pill.bad .dot{background:var(--bad)}
+.pill.wait .dot{animation:pulse .8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}100%{box-shadow:0 0 0 9px rgba(22,163,74,0)}}
+button{font:inherit;font-weight:600;border:1px solid var(--b2);color:var(--b2);background:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;transition:.15s}
+button:hover{background:var(--b2);color:#fff;transform:translateY(-1px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;transition:.15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(74,12,28,.1)}
+.tile .l{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.tile .v{font-size:20px;font-weight:700;margin-top:4px}
+.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}.v.warn{color:var(--warn)}
+.mute{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+tr:hover td{background:#fbf3f0}
+code{background:#f4ece6;padding:2px 6px;border-radius:5px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;background:#e7e0f8;color:#4c1d95}
+.tag.get{background:#dbeafe;color:#1e40af}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:#f4ece6;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600}
+.flow i{color:var(--mute);font-style:normal}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
+pre{background:#1f0d12;color:#f6e9e2;padding:14px;border-radius:10px;overflow:auto;font-size:13px;margin:8px 0 0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">
+<svg viewBox="0 0 128 128" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a1f3d"/><stop offset="1" stop-color="#4a0c1c"/></linearGradient></defs>
+<rect width="128" height="128" rx="28" fill="url(#g)"/>
+<g fill="none" stroke="#fbf7f0" stroke-linecap="round" stroke-width="6"><circle cx="64" cy="64" r="43"/><line x1="72.50" y1="78.72" x2="96.95" y2="36.37"/><line x1="55.50" y1="78.72" x2="104.40" y2="78.72"/><line x1="47.00" y1="64.00" x2="71.45" y2="106.35"/><line x1="55.50" y1="49.28" x2="31.05" y2="91.63"/><line x1="72.50" y1="49.28" x2="23.60" y2="49.28"/><line x1="81.00" y1="64.00" x2="56.55" y2="21.65"/></g>
+<circle cx="64" cy="64" r="8" fill="#f6a23a"/>
+</svg>
+<div><h1>PageLens API</h1><div class="sub">Server for the PageLens Chrome extension · status and developer notes</div></div></div></div></header>
+
+<main>
+<section class="card">
+  <div class="top">
+    <div><span id="pill" class="pill wait"><span class="dot"></span><span id="pilltxt">Checking…</span></span></div>
+    <div><span class="mute" id="stamp"></span> <button id="again" type="button">Check now</button></div>
+  </div>
+  <div class="grid">
+    <div class="tile"><div class="l">Server</div><div class="v" id="t-up">…</div></div>
+    <div class="tile"><div class="l">Answer time</div><div class="v" id="t-ms">…</div></div>
+    <div class="tile"><div class="l">Google key (PSI)</div><div class="v" id="t-psi">…</div></div>
+    <div class="tile"><div class="l">Exa key (search)</div><div class="v" id="t-exa">…</div></div>
+    <div class="tile"><div class="l">Locked to extension ID</div><div class="v" id="t-lock">…</div></div>
+  </div>
+  <p class="mute" style="margin:14px 0 0">Live data from <code>/api/health</code>, refreshed every 20 seconds. Only yes/no is shown for keys. The keys themselves are never displayed.</p>
+</section>
+
+<section class="card">
+  <h2>What this server does</h2>
+  <div class="flow"><span>Extension (user clicks)</span><i>→</i><span>PageLens API</span><i>→</i><span>Google PageSpeed / Exa search / rival pages</span><i>→</i><span>Simple answer back</span></div>
+  <p class="mute">It hides our keys from the browser, turns Google's very large answer into a small one, and fetches rival pages safely.</p>
+</section>
+
+<section class="card">
+  <h2>Endpoints</h2>
+  <table>
+    <tr><th>Route</th><th>Method</th><th>What it does</th><th>Limit*</th></tr>
+    <tr><td><code>/api/health</code></td><td><span class="tag get">GET</span></td><td>Status and which keys are set (yes/no only).</td><td>none</td></tr>
+    <tr><td><code>/api/psi</code></td><td><span class="tag get">GET</span> <span class="tag">POST</span></td><td>Google PageSpeed test (<code>url</code>, <code>strategy</code> = mobile or desktop). Result cached 10 min.</td><td>30</td></tr>
+    <tr><td><code>/api/similar</code></td><td><span class="tag">POST</span></td><td>Finds sites like the given page (<code>url</code>, <code>title</code>, <code>description</code>, <code>h1</code>) using Exa search.</td><td>20</td></tr>
+    <tr><td><code>/api/rivals</code></td><td><span class="tag">POST</span></td><td>Finds rivals for a topic (<code>url</code>, <code>topic</code>), skips social sites and your own site.</td><td>20</td></tr>
+    <tr><td><code>/api/peek</code></td><td><span class="tag">POST</span></td><td>Reads another public page and returns its basic SEO facts (<code>url</code>).</td><td>40</td></tr>
+  </table>
+  <p class="mute">* Requests per IP per route every 10 minutes. Browsers on normal websites are refused (“only for the PageLens extension”). Tools like curl send no origin, so they work but share the same limits.</p>
+</section>
+
+<section class="card">
+  <h2>Safety built in</h2>
+  <ul>
+    <li><b>Origin guard:</b> browser requests must come from <code>chrome-extension://</code>; other websites are refused. Set <code>EXTENSION_ID</code> to accept only our published extension.</li>
+    <li><b>SSRF protection:</b> before fetching a rival page the server resolves DNS and refuses private, local and internal addresses, odd ports and unsafe redirects.</li>
+    <li><b>Limits:</b> 9 s per page fetch, 1.5 MB per page, 4 redirects, 20 KB request body, per-IP rate limit.</li>
+    <li><b>No storage:</b> nothing is saved on the server. The only memory is a short PageSpeed cache.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>For the dev team</h2>
+  <table>
+    <tr><th>Setting</th><th>Where</th><th>Purpose</th></tr>
+    <tr><td><code>PSI_API_KEY</code></td><td>Vercel env var</td><td>Google PageSpeed Insights API key (restrict it to that API).</td></tr>
+    <tr><td><code>EXA_API_KEY</code></td><td>Vercel env var</td><td>Exa search key for Similar and Rivals.</td></tr>
+    <tr><td><code>EXTENSION_ID</code></td><td>Vercel env var (optional)</td><td>Lock the API to our published extension.</td></tr>
+  </table>
+  <p style="margin:12px 0 4px"><b>Quick test</b> (works from a terminal, no extension origin sent):</p>
+<pre>curl -s -X POST https://pagelens-api.vercel.app/api/psi \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://example.com","strategy":"mobile"}'</pre>
+  <p class="mute">Changing keys needs a redeploy. If Google says “daily limit”, the free quota is used up (25,000 a day with a key). If Exa says credit is used up, the free monthly credit ended.</p>
+</section>
+</main>
+<footer>PageLens API · built for the PageLens Chrome extension</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+function set(id, text, cls) { const e = $(id); e.textContent = text; e.className = 'v ' + (cls || ''); }
+async function check() {
+  $('pill').className = 'pill wait'; $('pilltxt').textContent = 'Checking…';
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/health', { cache: 'no-store' });
+    const d = await r.json();
+    const ms = Math.round(performance.now() - t0);
+    if (!r.ok || !d.ok) throw new Error('bad');
+    $('pill').className = 'pill ok'; $('pilltxt').textContent = 'Online';
+    set('t-up', 'Running', 'ok'); set('t-ms', ms + ' ms', ms < 800 ? 'ok' : 'warn');
+    set('t-psi', d.psiKey ? 'Set' : 'Missing', d.psiKey ? 'ok' : 'bad');
+    set('t-exa', d.exaKey ? 'Set' : 'Missing', d.exaKey ? 'ok' : 'bad');
+    set('t-lock', d.extensionLocked ? 'Yes' : 'No (any extension)', d.extensionLocked ? 'ok' : 'warn');
+  } catch (e) {
+    $('pill').className = 'pill bad'; $('pilltxt').textContent = 'Not answering';
+    ['t-up','t-ms','t-psi','t-exa','t-lock'].forEach((i) => set(i, '—', 'bad'));
+  }
+  $('stamp').textContent = 'Checked ' + new Date().toLocaleTimeString();
+}
+$('again').addEventListener('click', check);
+check(); setInterval(check, 20000);
+</script>
+</body>
+</html>

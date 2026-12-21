@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PageLens report</title>
+  <link rel="stylesheet" href="panel.css" />
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body class="report">
+  <div class="report-bar no-print">
+    <div><strong>PageLens report</strong> <span class="muted">Press "Download PDF", then pick "Save as PDF" as the printer.</span></div>
+    <div class="btn-row"><button id="html-btn" class="soft-btn" type="button">Download web page (.html)</button><button id="print-btn" class="primary-btn" type="button">Download PDF</button></div>
+  </div>
+  <main class="report-wrap">
+    <h1 id="r-title">Report</h1>
+    <div id="r-url" class="muted"></div>
+    <div id="r-date" class="muted"></div>
+    <div id="r-body" class="stack"></div>
+  </main>
+  <script src="analyze.js"></script>
+  <script src="phase2.js"></script>
+  <script src="render.js"></script>
+  <script src="render2.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

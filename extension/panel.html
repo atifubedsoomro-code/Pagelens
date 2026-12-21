@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PageLens</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body class="sidepanel">
+  <header class="header">
+    <div class="brand-block">
+      <div class="brand"><img src="icons/icon48.png" alt="" /><span>PageLens</span></div>
+      <div class="tagline">Page Insights &middot; Website Analytics</div>
+    </div>
+    <div class="header-actions"><button id="report-btn" class="ghost-btn" type="button" title="Run all checks and download one full report">&#11015; Download report</button></div>
+    <div id="loadbar" class="loadbar"></div>
+  </header>
+  <main class="wrap">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="check" type="button">Quick Check</button>
+      <button class="tab-btn" data-tab="psi" type="button">Google Test</button>
+      <button class="tab-btn" data-tab="similar" type="button">Similar</button>
+      <button class="tab-btn" data-tab="rivals" type="button">Rivals</button>
+      <button class="tab-btn" data-tab="more" type="button">More</button>
+    </div>
+
+    <div id="error-box" class="error hidden"></div>
+
+    <section id="tab-check" class="main-tab">
+      <div class="card">
+        <div id="active-tab-meta" class="muted tab-meta">Open a website, then press the button.</div>
+        <div class="btn-row">
+          <button id="check-btn" class="primary-btn" type="button">Check this page</button>
+          <button id="recheck-btn" class="soft-btn" type="button" title="Reloads the page first, so the speed numbers are fresh">Reload &amp; check</button>
+        </div>
+      </div>
+      <div id="check-results" class="stack"></div>
+    </section>
+
+    <section id="tab-psi" class="main-tab hidden">
+      <div class="card stack-tight">
+        <div class="muted">Google tests your page on its own servers, like PageSpeed Insights. It must be a public website.</div>
+        <div class="seg" id="psi-seg">
+          <button type="button" class="active" data-s="mobile">Phone</button>
+          <button type="button" data-s="desktop">Computer</button>
+        </div>
+        <button id="psi-btn" class="primary-btn" type="button">Run Google test</button>
+      </div>
+      <div id="psi-results" class="stack"></div>
+    </section>
+
+    <section id="tab-similar" class="main-tab hidden">
+      <div class="card stack-tight">
+        <div class="muted">Finds other websites that are like this one. Use it to learn from them.</div>
+        <button id="sim-btn" class="primary-btn" type="button">Find similar websites</button>
+        <div class="muted small">The page title and description are sent to the PageLens server to search.</div>
+      </div>
+      <div id="sim-results" class="stack"></div>
+    </section>
+
+    <section id="tab-rivals" class="main-tab hidden">
+      <div class="card stack-tight">
+        <label class="muted" for="riv-topic">What is this page about? (search words)</label>
+        <input id="riv-topic" class="input" type="text" placeholder="for example: handmade clothing store in Pakistan" />
+        <button id="riv-find" class="primary-btn" type="button">Find my rivals</button>
+      </div>
+      <div id="riv-list" class="stack"></div>
+      <div id="riv-compare-box" class="stack hidden">
+        <div class="btn-row">
+          <button id="riv-compare" class="primary-btn" type="button">Compare with my page</button>
+          <button id="riv-stop" class="soft-btn hidden" type="button">Stop</button>
+        </div>
+        <div id="riv-progress" class="muted small0"></div>
+      </div>
+      <div id="riv-results" class="stack"></div>
+    </section>
+
+    <section id="tab-more" class="main-tab hidden">
+      <div class="seg" id="more-seg">
+        <button type="button" class="active" data-sub="grade">AI Review</button>
+        <button type="button" data-sub="originality">AI Check</button>
+        <button type="button" data-sub="history">History</button>
+      </div>
+
+      <section id="tab-grade" class="stack">
+        <div class="card">
+          <div class="muted tab-meta">An AI reads this page and gives design, usability and accessibility grades.</div>
+          <button id="scan-tab-btn" class="primary-btn" type="button">Grade this page</button>
+          <div class="muted small">A cleaned copy of the page (no passwords or form values) is sent to the PageLens server.</div>
+        </div>
+        <div id="grade-results" class="stack"></div>
+      </section>
+
+      <section id="tab-originality" class="stack hidden">
+        <div class="card stack-tight">
+          <textarea id="copy-input" placeholder="Paste text here to check if it sounds written by AI."></textarea>
+          <div class="btn-row">
+            <button id="scan-copy-btn" class="primary-btn" type="button">Check Originality</button>
+            <button id="use-page-text-btn" class="soft-btn" type="button">Use text from this page</button>
+          </div>
+          <div class="muted small">Your text is sent to the PageLens server when you press the button.</div>
+        </div>
+        <div id="orig-results" class="stack"></div>
+      </section>
+
+      <section id="tab-history" class="stack hidden">
+        <div id="history-list" class="stack"></div>
+      </section>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="analyze.js"></script>
+  <script src="phase2.js"></script>
+  <script src="psi-core.js"></script>
+  <script src="scanner.js"></script>
+  <script src="render.js"></script>
+  <script src="render2.js"></script>
+  <script src="panel.js"></script>
+  <script src="panel2.js"></script>
+</body>
+</html>

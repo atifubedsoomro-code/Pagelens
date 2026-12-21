@@ -1,0 +1,8 @@
+{
+  "name": "pagelens-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "description": "PageLens Phase 2 server: Google PageSpeed proxy, similar sites, rivals, page peek"
+}
