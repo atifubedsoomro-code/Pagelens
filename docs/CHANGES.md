@@ -35,3 +35,7 @@ Not included (later): tech detector, toolbar badge, dark mode, Urdu/Roman Urdu, 
 - Fixed: "Open a normal web page first" even on https sites. PageLens now reads the address of any tab (new "tabs" permission) and falls back to the pending address.
 - New: type a website (tayzara.com works, https is added for you) and press "Open & check". It opens the site in a new tab and runs the Quick Check.
 - New: a small "Checking: site" line shows which page PageLens is using.
+
+## 2.3.1
+- Fixed a false "No sitemap found" when robots.txt points to the same site with or without www. PageLens now also tries the sitemap on the page's own address, and treats "declared but blocked by the browser" as a pass with a note.
+- www and non-www are now treated as the same site for the canonical link, the sitemap match and the internal link count.

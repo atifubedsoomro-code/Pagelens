@@ -5,7 +5,7 @@ async function pageScan() {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const safe = async (fn, fallback = null) => { try { return await fn(); } catch (e) { return fallback; } };
   const origin = location.origin;
-  const clean = (u) => String(u || '').split('#')[0].replace(/\/+$/, '').toLowerCase();
+  const clean = (u) => String(u || '').split('#')[0].replace(/\/+$/, '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '');
   const abs = (u) => { try { return u ? new URL(u, location.href).href : ''; } catch (e) { return u || ''; } };
 
   // ---------- Speed ----------
@@ -158,7 +158,8 @@ async function pageScan() {
   const imgsAll = Array.from(document.images);
   const links = Array.from(document.querySelectorAll('a[href]'));
   let internal = 0, external = 0;
-  links.forEach((a) => { try { (new URL(a.href).origin === origin ? internal++ : external++); } catch (e) {} });
+  const bareHost = (h) => String(h).replace(/^www\./i, '').toLowerCase();
+  links.forEach((a) => { try { (bareHost(new URL(a.href).hostname) === bareHost(location.hostname) ? internal++ : external++); } catch (e) {} });
   const schemaTypes = [];
   document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => {
     try {
@@ -237,17 +238,28 @@ async function pageScan() {
 
   const sitemapUrls = [];
   if (robots && robots.text) robots.text.split(/\r?\n/).forEach((l) => { const m = l.match(/^\s*sitemap:\s*(\S+)/i); if (m) sitemapUrls.push(m[1]); });
+  const declared = sitemapUrls.slice(0, 3);
   if (!sitemapUrls.length) sitemapUrls.push(origin + '/sitemap.xml');
-  const sitemap = { checked: 0, found: false, listed: false, total: 0 };
+  const sitemap = { checked: 0, found: false, listed: false, total: 0, declared, unreadable: false };
   const me = clean(location.href);
   const locs = (xml) => Array.from(xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)/gi)).map((m) => m[1]);
+  // Reads one sitemap. If it lives on another address (for example robots.txt on www points to the version
+  // without www), the browser blocks it, so we also try the same path on this page's own address.
+  const getXml = async (u) => {
+    const tryOne = (x) => safe(async () => { const r = await fetch(x, { credentials: 'omit' }); return r.ok ? (await r.text()).slice(0, 3000000) : null; });
+    let xml = await tryOne(u);
+    if (!xml) {
+      let p = null;
+      try { const uu = new URL(u); if (uu.origin !== origin) p = origin + uu.pathname + uu.search; } catch (e) {}
+      if (p) xml = await tryOne(p);
+      if (!xml && p) sitemap.unreadable = true;
+    }
+    return xml;
+  };
   const queue = sitemapUrls.slice(0, 3);
   while (queue.length && sitemap.checked < 8 && !sitemap.listed) {
     const u = queue.shift();
-    const xml = await safe(async () => {
-      const r = await fetch(u, { credentials: 'omit' });
-      return r.ok ? (await r.text()).slice(0, 3000000) : null;
-    });
+    const xml = await getXml(u);
     sitemap.checked++;
     if (!xml || !/<(urlset|sitemapindex)/i.test(xml)) continue;
     sitemap.found = true;

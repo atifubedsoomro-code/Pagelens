@@ -105,7 +105,9 @@ const PL = (() => {
     });
     return best && !best.allow ? { allowed: false, rule: best.rule } : { allowed: true };
   }
-  const same = (a, b) => String(a).split('#')[0].replace(/\/+$/, '').toLowerCase() === String(b).split('#')[0].replace(/\/+$/, '').toLowerCase();
+  const norm = (u) => String(u).split('#')[0].replace(/\/+$/, '').toLowerCase();
+  const same = (a, b) => norm(a) === norm(b);
+  const sameIgnoringWww = (a, b) => norm(a).replace(/^https?:\/\/(www\.)?/, '') === norm(b).replace(/^https?:\/\/(www\.)?/, '');
 
   function analyzeIndexing(scan) {
     const { indexing, seo } = scan;
@@ -135,10 +137,12 @@ const PL = (() => {
 
     if (!seo.canonical) c.push(mk(A, 'canonical', 'Canonical link is set', 'warn', 'No canonical tag.', 'Add a canonical tag that points to this page. It helps Google pick the right page.', 4));
     else if (same(seo.canonical, scan.url)) c.push(mk(A, 'canonical', 'Canonical link is set', 'pass', 'It points to this page.'));
+    else if (sameIgnoringWww(seo.canonical, scan.url)) c.push(mk(A, 'canonical', 'Canonical link is set', 'pass', 'It points to the same page with a different address start: ' + seo.canonical, 'Make sure the other version (with or without www) sends visitors to this one.', 0));
     else c.push(mk(A, 'canonical', 'Canonical link is set', 'warn', 'It points to a different page: ' + seo.canonical, 'Google may list that other page instead. Point it to this page if you want this one listed.', 5));
 
     const sm = indexing.sitemap;
     c.push(sm.listed ? mk(A, 'sitemap', 'Page is in your sitemap', 'pass', 'Found in the sitemap.')
+      : (!sm.found && sm.declared && sm.declared.length && sm.unreadable) ? mk(A, 'sitemap', 'Page is in your sitemap', 'pass', 'robots.txt lists a sitemap: ' + sm.declared[0] + '. The browser could not read it from this page, so open it to check that this page is inside.')
       : sm.found ? mk(A, 'sitemap', 'Page is in your sitemap', 'warn', 'The sitemap does not list this page (checked ' + sm.total + ' links).', 'Add this page to your sitemap so Google finds it faster.', 3)
         : mk(A, 'sitemap', 'Page is in your sitemap', 'warn', 'No sitemap found.', 'Make a sitemap.xml and add it to robots.txt.', 3));
 
