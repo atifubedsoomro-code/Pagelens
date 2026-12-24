@@ -39,3 +39,8 @@ Not included (later): tech detector, toolbar badge, dark mode, Urdu/Roman Urdu, 
 ## 2.3.1
 - Fixed a false "No sitemap found" when robots.txt points to the same site with or without www. PageLens now also tries the sitemap on the page's own address, and treats "declared but blocked by the browser" as a pass with a note.
 - www and non-www are now treated as the same site for the canonical link, the sitemap match and the internal link count.
+
+## 2.4.0
+- PDF / report redesign: PageLens logo, name, tagline and a one-line description in a branded header; site name, address and a facts box (overall score, date, window width, Google test, version).
+- Every page has a running header, the checked address and "Page X of Y"; proper A4 margins; rows no longer split across pages.
+- Closing note explains how the numbers were made and the score colours.

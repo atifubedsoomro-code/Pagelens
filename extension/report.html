@@ -12,10 +12,24 @@
     <div class="btn-row"><button id="html-btn" class="soft-btn" type="button">Download web page (.html)</button><button id="print-btn" class="primary-btn" type="button">Download PDF</button></div>
   </div>
   <main class="report-wrap">
-    <h1 id="r-title">Report</h1>
-    <div id="r-url" class="muted"></div>
-    <div id="r-date" class="muted"></div>
+    <header class="brandhead">
+      <div class="bh-left">
+        <img class="bh-logo" src="icons/icon128.png" alt="PageLens logo" />
+        <div><div class="bh-name">PageLens</div><div class="bh-tag">Page Insights &middot; Website Analytics</div></div>
+      </div>
+      <div class="bh-right"><div class="bh-kind">Website report</div><div id="r-date-short" class="bh-date"></div></div>
+    </header>
+    <p class="bh-desc">A plain-English check of this page: how fast it loads, whether Google can list it, SEO, accessibility, safety and phone friendliness, with a short list of what to fix first.</p>
+    <section class="r-hero">
+      <h1 id="r-title">Report</h1>
+      <div id="r-url" class="r-url"></div>
+      <div id="r-facts" class="r-facts"></div>
+    </section>
     <div id="r-body" class="stack"></div>
+    <footer class="r-foot">
+      <div class="r-foot-brand"><img src="icons/icon48.png" alt="" /> <b>PageLens</b> &middot; Page Insights &middot; Website Analytics</div>
+      <p>This report was made in your own Chrome, with your own internet. Speed numbers change from one check to the next. Google speed scores come from Google PageSpeed Insights. Only Google can say if a page is already listed in search. Scores: 0&ndash;49 poor, 50&ndash;89 needs work, 90&ndash;100 good.</p>
+    </footer>
   </main>
   <script src="analyze.js"></script>
   <script src="phase2.js"></script>
