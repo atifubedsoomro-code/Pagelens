@@ -30,3 +30,8 @@ Not included (later): tech detector, toolbar badge, dark mode, Urdu/Roman Urdu, 
 - Google Test: longer wait (up to 100 s) and, if the PageLens server is slow, it asks Google directly instead of failing.
 - Loading animations (top progress bar, spinner and shimmer on buttons, gauges draw in, results fade in) and hover animations (cards lift, buttons press, rows and table rows highlight, gauges grow).
 - AI Review / AI Check: if the old AI server crashes, you now see a clear message instead of "Unexpected token".
+
+## 2.3.0
+- Fixed: "Open a normal web page first" even on https sites. PageLens now reads the address of any tab (new "tabs" permission) and falls back to the pending address.
+- New: type a website (tayzara.com works, https is added for you) and press "Open & check". It opens the site in a new tab and runs the Quick Check.
+- New: a small "Checking: site" line shows which page PageLens is using.

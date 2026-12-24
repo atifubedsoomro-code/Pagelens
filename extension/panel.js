@@ -20,10 +20,18 @@ async function saveToHistory(entry) {
   list.unshift(entry);
   chrome.storage.local.set({ history: list.slice(0, 60) });
 }
+let forcedTabId = null; // set when the user types a website; cleared when they switch tabs
 async function activeTab() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab || !tab.id) throw new Error('No active browser tab found.');
-  if (!/^https?:\/\//i.test(tab.url || '')) throw new Error('Open a normal web page (http or https) first. Chrome pages cannot be checked.');
+  let tab = null;
+  if (forcedTabId != null) { try { tab = await chrome.tabs.get(forcedTabId); } catch (e) { forcedTabId = null; } }
+  if (!tab) {
+    [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    if (!tab || !/^https?:/i.test(tab.url || tab.pendingUrl || '')) { const [t2] = await chrome.tabs.query({ active: true, currentWindow: true }); if (t2) tab = t2; }
+  }
+  if (!tab || !tab.id) throw new Error('No active browser tab found. Type a website in the box above and press Open & check.');
+  const url = tab.url || tab.pendingUrl || '';
+  if (!/^https?:\/\//i.test(url)) throw new Error('This tab is not a website. Open a website, or type one in the box above and press Open & check.');
+  if (!tab.url) tab = { ...tab, url };
   return tab;
 }
 // Runs a function (or injects files) inside the page. If Chrome has not given access yet, asks the user once.

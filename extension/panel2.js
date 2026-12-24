@@ -199,3 +199,56 @@ document.getElementById('report-btn').addEventListener('click', async () => {
   } catch (e) { showError(e && e.message ? e.message : 'Could not make the report.'); }
   btn.disabled = false; btn.innerHTML = '&#11015; Download report';
 });
+
+
+// ---------- Type a website and check it ----------
+function normalizeSite(raw) {
+  let s = String(raw || '').trim();
+  if (!s) throw new Error('Type a website first, like tayzara.com');
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = 'https://' + s.replace(/^\/+/, '');
+  let u;
+  try { u = new URL(s); } catch (e) { throw new Error('That does not look like a website address.'); }
+  if (!/^https?:$/.test(u.protocol)) throw new Error('Only http and https websites can be checked.');
+  if (!u.hostname.includes('.') && u.hostname !== 'localhost') throw new Error('That does not look like a website address. Try something like tayzara.com');
+  return u.href;
+}
+function waitForLoad(tabId, ms) {
+  return new Promise((resolve) => {
+    const done = () => { chrome.tabs.onUpdated.removeListener(fn); clearTimeout(t); resolve(); };
+    const fn = (id, info) => { if (id === tabId && info.status === 'complete') done(); };
+    const t = setTimeout(done, ms);
+    chrome.tabs.onUpdated.addListener(fn);
+    chrome.tabs.get(tabId).then((tb) => { if (tb.status === 'complete') done(); }).catch(done);
+  });
+}
+function updatePageLabel() {
+  const lab = document.getElementById('page-label');
+  activeTab().then((t) => {
+    let h = ''; try { h = new URL(t.url).host; } catch (e) {}
+    lab.innerHTML = ''; lab.append('Checking: ', Object.assign(document.createElement('b'), { textContent: h || t.url }));
+    lab.classList.remove('warn');
+  }).catch(() => { lab.textContent = 'Open a website, or type one above.'; lab.classList.add('warn'); });
+}
+document.getElementById('url-bar').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const input = document.getElementById('url-input');
+  const btn = document.getElementById('url-go');
+  let url;
+  try { url = normalizeSite(input.value); } catch (e) { showError(e.message); return; }
+  // Ask for access first (must happen right after the click).
+  try { await chrome.permissions.request({ origins: [new URL(url).origin + '/*'] }); } catch (e) {}
+  busy(btn, true, 'Opening...', 'Open & check');
+  try {
+    input.value = url;
+    const tab = await chrome.tabs.create({ url, active: true });
+    forcedTabId = tab.id;
+    await waitForLoad(tab.id, 30000);
+    updatePageLabel();
+    const onCheck = document.querySelector('.tab-btn.active') && document.querySelector('.tab-btn.active').dataset.tab === 'check';
+    if (onCheck) await runCheck(false);
+  } catch (e) { showError(e && e.message ? e.message : 'Could not open that website.'); }
+  busy(btn, false, '', 'Open & check');
+});
+chrome.tabs.onActivated.addListener((info) => { if (forcedTabId != null && info.tabId !== forcedTabId) forcedTabId = null; updatePageLabel(); });
+chrome.tabs.onUpdated.addListener((id, info) => { if (info.url || info.status === 'complete') updatePageLabel(); });
+updatePageLabel();

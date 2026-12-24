@@ -2,13 +2,14 @@
   "manifest_version": 3,
   "name": "PageLens: Website Speed, SEO & AI Originality Checker",
   "short_name": "PageLens",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Page Insights & Website Analytics: speed, SEO, Google listing, accessibility, safety, Google speed test, rivals. Easy English.",
   "permissions": [
     "activeTab",
     "scripting",
     "storage",
-    "sidePanel"
+    "sidePanel",
+    "tabs"
   ],
   "host_permissions": [
     "https://pagelens-sigma.vercel.app/*",
